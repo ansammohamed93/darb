@@ -1,0 +1,33 @@
+:root {
+  --paper: #f2ece2;
+  --paper-2: #e9e1d3;
+  --ink: #131a2a;
+  --ink-soft: #4b5468;
+  --ink-faint: #7c8496;
+  --line: rgba(19, 26, 42, 0.14);
+  --line-2: rgba(19, 26, 42, 0.3);
+  --stamp: #1f45c8;
+  --on-stamp: #ffffff;
+  --block: #131a2a;
+  --on-block: #f2ece2;
+  --line-on-block: rgba(242, 236, 226, 0.22);
+  --font-display: "Amiri", Georgia, "Times New Roman", serif;
+  --font-text: "Alexandria", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --paper: #0e1522;
+  --paper-2: #161f2f;
+  --ink: #efe9de;
+  --ink-soft: #b7bfcd;
+  --ink-faint: #828c9d;
+  --line: rgba(239, 233, 222, 0.16);
+  --line-2: rgba(239, 233, 222, 0.32);
+  --stamp: #8098ff;
+  --on-stamp: #0e1522;
+  --block: #efe9de;
+  --on-block: #0e1522;
+  --line-on-block: rgba(14, 21, 34, 0.2);
+}
