@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Pass from "../components/Pass.jsx";
 import { useLang } from "../hooks/useLang.jsx";
@@ -10,6 +10,14 @@ export default function Home() {
   const trips = t.destinations;
   const [active, setActive] = useState(0);
   const item = trips[active];
+  const tabRefs = useRef([]);
+
+  useEffect(() => {
+    const el = tabRefs.current[active];
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }, [active]);
 
   return (
     <>
@@ -38,6 +46,9 @@ export default function Home() {
               {trips.map((d, i) => (
                 <button
                   key={d.id}
+                  ref={(node) => {
+                    tabRefs.current[i] = node;
+                  }}
                   type="button"
                   role="tab"
                   aria-selected={i === active}
