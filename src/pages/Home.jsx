@@ -7,6 +7,7 @@ import "../styles/pages.css";
 export default function Home() {
   const { t } = useLang();
   const h = t.home;
+  const a = t.about;
   const trips = t.destinations;
   const [active, setActive] = useState(0);
   const item = trips[active];
@@ -70,6 +71,29 @@ export default function Home() {
             <p>{h.quote}</p>
             <cite>{h.quoteBy}</cite>
           </blockquote>
+        </div>
+      </section>
+
+      <section className="howto">
+        <div className="container">
+          <p className="eyebrow">{a.stepsLabel}</p>
+          <ol className="howto__list">
+            {a.steps.map((s, i) => (
+              <li className="howto__row" key={s.title}>
+                <span className="howto__num">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="howto__title">{s.title}</h3>
+                <p className="howto__text">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="licence">
+        <div className="container licence__inner">
+          <p className="licence__label">{a.facts[1][0]}</p>
+          <p className="licence__num">{a.facts[1][1]}</p>
+          <p className="licence__note">{h.eyebrow}</p>
         </div>
       </section>
     </>
