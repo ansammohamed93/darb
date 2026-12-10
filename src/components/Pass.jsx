@@ -51,7 +51,7 @@ export default function Pass({ item, index }) {
       </div>
       <span className="pass__stamp" style={{ transform: "rotate(" + (-13 + (index % 5) * 6) + "deg)" }} aria-hidden="true">
         <b>{t.common.brand}</b>
-        <small>42/2009</small>
+        <small>ALX · EG</small>
       </span>
     </article>
   );

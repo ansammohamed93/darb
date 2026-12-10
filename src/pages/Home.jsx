@@ -93,7 +93,7 @@ export default function Home() {
         <div className="container licence__inner">
           <p className="licence__label">{a.facts[1][0]}</p>
           <p className="licence__num">{a.facts[1][1]}</p>
-          <p className="licence__note">{h.eyebrow}</p>
+          <p className="licence__note">{a.bandNote}</p>
         </div>
       </section>
     </>

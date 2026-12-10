@@ -26,7 +26,7 @@ export const content = {
   },
   nav: { home: "Home", trips: "Trips", about: "About", reviews: "Reviews", contact: "Contact" },
   home: {
-    eyebrow: "Licensed travel agency in Alexandria, since 2009",
+    eyebrow: "Travel agency in Alexandria, since 2009",
     title: "Pick the place,",
     accent: "we handle the rest",
     text: "A written programme and a final price before you book: flights, visa, hotels and transfers, with an Arabic speaking guide on the ground.",
@@ -68,9 +68,9 @@ export const content = {
     title: "An Alexandria company that runs on a written programme",
     text: "Darb started in 2009 and now sends more than 900 travellers a year inside Egypt and abroad. One rule: a written programme and a final price before you book, with no surprises at the airport.",
     factsLabel: "Company details",
+    bandNote: "A written programme and a final price before you book.",
     facts: [
       ["Founded", "2009"],
-      ["Tourism licence", "42/2009"],
       ["Travellers a year", "900+"],
       ["Destinations", "38"],
     ],
