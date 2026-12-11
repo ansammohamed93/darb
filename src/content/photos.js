@@ -10,7 +10,7 @@ export const SCENES = {
   desert: photo("img/desert-road.jpg"),
   diving: photo("img/diver.jpg"),
   beach: photo("img/beach-palm.jpg"),
-  sunset: photo("img/savanna.jpg"),
+  sunset: photo("img/pyramids-camels.jpg"),
   istanbul: photo("img/istanbul.jpg"),
   cappadocia: photo("img/balloons.jpg"),
   karnak: photo("img/karnak.jpg"),

@@ -5,7 +5,7 @@ import { SCENES } from "../content/photos.js";
 import { useLang } from "../hooks/useLang.jsx";
 import "../styles/wall.css";
 
-const SHOTS = ["traveler", "van", "pyramids", "sunset", "sphinx", "nile"];
+const SHOTS = ["traveler", "van", "pyramids", "desert", "sphinx", "nile"];
 
 export default function Wall() {
   const { t } = useLang();
