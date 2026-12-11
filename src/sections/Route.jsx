@@ -1,9 +1,12 @@
 import { useRef } from "react";
 import { useViewVar } from "../hooks/useScrollMotion.js";
 import { useLang } from "../hooks/useLang.jsx";
+import { SCENES } from "../content/photos.js";
 import "../styles/route.css";
 
 // الدرب: خط بيترسم لوحده وانت نازلة، ومحطاته بتظهر واحدة ورا التانية.
+const STOP_PHOTOS = [SCENES.window, SCENES.beach, SCENES.desert, SCENES.pyramids];
+
 export default function Route() {
   const { t } = useLang();
   const r = t.route;
@@ -28,6 +31,7 @@ export default function Route() {
         <ol className="route__stops">
           {r.stops.map((stop, i) => (
             <li className={`route__stop route__stop--${i + 1}`} key={stop.name} style={{ "--i": i }}>
+              <img className="route__thumb" src={STOP_PHOTOS[i]} alt="" loading="lazy" width="86" height="64" />
               <span className="route__name">{stop.name}</span>
               <span className="route__meta">{stop.meta}</span>
               <span className="route__km">{stop.km}</span>
