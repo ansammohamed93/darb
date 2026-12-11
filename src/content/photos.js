@@ -9,6 +9,7 @@ export const SCENES = {
   sphinx: photo("img/sphinx.jpg"),
   desert: photo("img/desert-road.jpg"),
   desertHero: photo("img/desert-hero.jpg"),
+  dunes: photo("img/dunes.jpg"),
   diving: photo("img/diver.jpg"),
   beach: photo("img/beach-palm.jpg"),
   sunset: photo("img/pyramids-camels.jpg"),
@@ -28,7 +29,7 @@ export const SCENES = {
 
 // صور الرحلات، ومفتاحها الآي دي.
 export const TRIP_PHOTOS = {
-  siwa: "img/desert-road.jpg",
+  siwa: "img/desert-hero.jpg",
   "luxor-aswan": "img/karnak.jpg",
   dahab: "img/diver.jpg",
   matrouh: "img/beach-palm.jpg",

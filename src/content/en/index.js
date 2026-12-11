@@ -31,7 +31,6 @@ export const copy = {
     line: "We write the rest: flights, hotels, transfers and a guide, in one number.",
     cta: "See the trips",
     cta2: "Message on WhatsApp",
-    scroll: "Scroll",
     shots: ["Giza", "Western Desert", "Aswan"],
     note: "Next departure: Siwa, 12 December",
   },

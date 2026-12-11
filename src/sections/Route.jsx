@@ -5,7 +5,7 @@ import { SCENES } from "../content/photos.js";
 import "../styles/route.css";
 
 // الدرب: خط بيترسم لوحده وانت نازلة، ومحطاته بتظهر واحدة ورا التانية.
-const STOP_PHOTOS = [SCENES.window, SCENES.beach, SCENES.desertHero, SCENES.pyramids];
+const STOP_PHOTOS = [SCENES.window, SCENES.beach, SCENES.desertHero, SCENES.dunes];
 
 export default function Route() {
   const { t } = useLang();
