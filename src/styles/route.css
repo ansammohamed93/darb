@@ -73,7 +73,7 @@
   gap: 2px;
   padding: 14px 16px;
 }
-.route__name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; }
+.route__name { font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; }
 .route__meta { font-size: .8rem; color: rgba(255, 255, 255, .78); }
 .route__km { font-size: .7rem; letter-spacing: .08em; color: var(--sea); }
 
