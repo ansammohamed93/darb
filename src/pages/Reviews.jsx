@@ -1,31 +1,34 @@
+import Reveal from "../motion/Reveal.jsx";
+import { site } from "../content/site.js";
 import { useLang } from "../hooks/useLang.jsx";
-import "../styles/pages.css";
+import { usePageTitle } from "../hooks/usePageTitle.js";
+import "../styles/page-reviews.css";
 
 export default function Reviews() {
   const { t } = useLang();
-  const r = t.reviews;
-  return (
-    <section className="sheet">
-      <div className="container">
-        <header className="pagehead">
-          <p className="eyebrow">{r.eyebrow}</p>
-          <h1 className="pagehead__title">{r.title}</h1>
-          <p className="pagehead__text">{r.text}</p>
-          <p className="pagehead__rating">{r.rating}</p>
-        </header>
+  const p = t.reviewsPage;
+  usePageTitle(`${p.title} · ${t.common.name}`);
 
-        <div className="quotes">
-          {r.items.map((q) => (
-            <figure className="quote" key={q.name}>
-              <blockquote>{q.quote}</blockquote>
-              <figcaption>
-                <span>{q.name}</span>
-                <small>{q.tag}</small>
-              </figcaption>
-            </figure>
+  return (
+    <div className="page page--reviews">
+      <div className="container">
+        <header className="page__head">
+          <p className="eyebrow">{p.eyebrow}</p>
+          <h1 className="page__title">{p.title}</h1>
+          <p className="page__text">{p.text}</p>
+        </header>
+        <ul className="quotes">
+          {t.reviews.items.map((item, i) => (
+            <Reveal as="li" key={item.name} delay={i * 80} className="quotes__item">
+              <blockquote>{item.quote}</blockquote>
+              <p><span>{item.name}</span><span>{item.trip}</span></p>
+            </Reveal>
           ))}
-        </div>
+        </ul>
+        <Reveal className="page__foot">
+          <a className="btn btn--sea" href={site.whatsapp} target="_blank" rel="noreferrer">{t.common.book}</a>
+        </Reveal>
       </div>
-    </section>
+    </div>
   );
 }

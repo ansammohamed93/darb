@@ -1,0 +1,20 @@
+.triprows { border-top: 1px solid var(--line); }
+.triprow {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1.1fr) minmax(0, .8fr) auto auto auto;
+  align-items: center;
+  gap: clamp(10px, 2vw, 24px);
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color .25s var(--ease);
+}
+.triprow:hover { background: color-mix(in srgb, var(--sea) 6%, transparent); }
+.triprow__img { width: 78px; height: 56px; object-fit: cover; border-radius: 2px; }
+.triprow__name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; }
+.triprow__region, .triprow__best, .triprow__nights { font-size: .84rem; color: var(--muted); }
+.triprow__price { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 860px) {
+  .triprow { grid-template-columns: 64px 1fr auto; gap: 4px 12px; }
+  .triprow__img { width: 64px; height: 48px; grid-row: span 2; }
+  .triprow__region, .triprow__best, .triprow__nights { display: none; }
+}

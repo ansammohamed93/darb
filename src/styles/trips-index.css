@@ -1,0 +1,25 @@
+.trips__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.6vw, 34px); }
+.tripcard { display: grid; gap: 10px; }
+.tripcard__media { position: relative; overflow: hidden; border-radius: 3px; aspect-ratio: 4 / 3; background: var(--bg-2); }
+.tripcard__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+.tripcard:hover .tripcard__media img { transform: scale(1.06); }
+.tripcard__season {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(3, 18, 22, .55);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: .66rem;
+  letter-spacing: .06em;
+}
+.tripcard__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.tripcard__name { font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 800; }
+.tripcard__nights { font-size: .76rem; letter-spacing: .08em; color: var(--muted); }
+.tripcard__blurb { font-size: .9rem; color: var(--muted); }
+.tripcard__price { display: flex; align-items: baseline; gap: 6px; font-size: .78rem; color: var(--muted); }
+.tripcard__price strong { font-family: var(--font-display); font-size: 1.25rem; color: var(--text); }
+@media (max-width: 900px) { .trips__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .trips__grid { grid-template-columns: 1fr; } }

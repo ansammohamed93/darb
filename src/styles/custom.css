@@ -1,0 +1,16 @@
+.custom { position: relative; min-height: 62vh; display: flex; align-items: center; overflow: hidden; }
+.custom__media { position: absolute; inset: 0; }
+.custom__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.custom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, rgba(3, 16, 20, .92), rgba(3, 16, 20, .6) 55%, rgba(3, 16, 20, .2));
+}
+[dir="ltr"] .custom::after { background: linear-gradient(to right, rgba(3, 16, 20, .92), rgba(3, 16, 20, .6) 55%, rgba(3, 16, 20, .2)); }
+.custom__inner { position: relative; z-index: 2; width: 100%; }
+.custom__card { display: grid; gap: 14px; max-width: 30rem; color: #fff; }
+.custom__card .eyebrow { color: #9df3e3; }
+.custom__card h2 { font-size: clamp(1.9rem, 4vw, 3.2rem); line-height: 1.05; }
+.custom__card p { color: rgba(255, 255, 255, .82); max-width: 34ch; }
+.custom__card .btn { justify-self: start; margin-block-start: 4px; }

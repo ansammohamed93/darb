@@ -1,12 +1,15 @@
-import { copyFileSync, mkdirSync } from "node:fs";
+// GitHub Pages serves 404.html for unknown paths. Every real route also gets
+// its own folder with an index.html so deep links answer 200 and open the app.
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 
-const routes = ["trips", "about", "reviews", "contact"];
-const trips = ["luxor", "redsea", "siwa", "istanbul", "georgia", "malaysia"];
+const routes = ["trips", "story", "reviews", "visit"];
 
-for (const route of [...routes, ...trips.map((id) => `trips/${id}`)]) {
+const copy = readFileSync("src/content/ar/index.js", "utf8");
+const slugs = [...copy.matchAll(/id: "([a-z0-9-]+)",\s*\n\s*region:/g)].map((m) => m[1]);
+
+for (const route of [...routes, ...slugs.map((s) => `trips/${s}`)]) {
   mkdirSync(`docs/${route}`, { recursive: true });
   copyFileSync("docs/index.html", `docs/${route}/index.html`);
 }
-
 copyFileSync("docs/index.html", "docs/404.html");
-console.log(`docs/404.html plus ${routes.length + trips.length} route entries written`);
+console.log(`routes: ${routes.length} pages + ${slugs.length} trips`);

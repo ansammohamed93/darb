@@ -1,0 +1,6 @@
+.visa__steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 44px); }
+.visa__step { display: grid; gap: 8px; padding-block-start: 20px; border-top: 1px solid var(--line); }
+.visa__num { font-size: .72rem; letter-spacing: .18em; color: var(--sea); }
+.visa__step h3 { font-size: clamp(1.2rem, 1.9vw, 1.6rem); }
+.visa__step p { color: var(--muted); font-size: .93rem; max-width: 30ch; }
+@media (max-width: 760px) { .visa__steps { grid-template-columns: 1fr; gap: 20px; } }

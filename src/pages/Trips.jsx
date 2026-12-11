@@ -1,47 +1,39 @@
 import { Link } from "react-router-dom";
-import Price from "../components/Price.jsx";
+import Reveal from "../motion/Reveal.jsx";
+import { tripPhoto } from "../content/photos.js";
 import { useLang } from "../hooks/useLang.jsx";
-import "../styles/pages.css";
+import { usePageTitle } from "../hooks/usePageTitle.js";
+import "../styles/page-trips.css";
 
 export default function Trips() {
   const { t } = useLang();
-  const p = t.trips;
+  const p = t.tripsPage;
+  usePageTitle(`${p.title} · ${t.common.name}`);
 
   return (
-    <section className="sheet">
+    <div className="page page--trips">
       <div className="container">
-        <header className="pagehead">
+        <header className="page__head">
           <p className="eyebrow">{p.eyebrow}</p>
-          <h1 className="pagehead__title">{p.title}</h1>
-          <p className="pagehead__text">{p.text}</p>
+          <h1 className="page__title">{p.title}</h1>
+          <p className="page__text">{p.text}</p>
         </header>
 
-        <div className="board">
-          <div className="board__head" aria-hidden="true">
-            <span>{p.cols.dest}</span>
-            <span className="board__hide">{p.cols.country}</span>
-            <span>{p.cols.nights}</span>
-            <span className="board__hide">{p.cols.best}</span>
-            <span className="board__end">{p.cols.price}</span>
-          </div>
-          {t.destinations.map((d) => (
-            <Link key={d.id} to={"/trips/" + d.id} className="board__row">
-              <span className="board__dest">
-                {d.name}
-                <small>{d.code}</small>
-              </span>
-              <span className="board__hide">{d.country}</span>
-              <span>
-                {d.nights} {t.home.nightWord}
-              </span>
-              <span className="board__hide">{d.best}</span>
-              <span className="board__price">
-                <Price value={d.price} currency={t.common.currency} />
-              </span>
-            </Link>
+        <ul className="triprows">
+          {t.trips.map((trip, i) => (
+            <Reveal as="li" key={trip.id} delay={i * 50}>
+              <Link className="triprow" to={`/trips/${trip.id}`}>
+                <img className="triprow__img" src={tripPhoto(trip.id)} alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" />
+                <span className="triprow__name">{trip.name}</span>
+                <span className="triprow__region">{trip.region}</span>
+                <span className="triprow__nights">{trip.nights} {t.common.night}</span>
+                <span className="triprow__best">{trip.best}</span>
+                <span className="triprow__price">{trip.price.toLocaleString("en-US")} {t.common.currency}</span>
+              </Link>
+            </Reveal>
           ))}
-        </div>
+        </ul>
       </div>
-    </section>
+    </div>
   );
 }
