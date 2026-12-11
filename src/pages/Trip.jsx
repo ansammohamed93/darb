@@ -30,7 +30,7 @@ export default function Trip() {
   return (
     <article className="trip">
       <div className="trip__band">
-        <img src={tripPhoto(trip.id)} alt="" loading="eager" decoding="async" />
+        <img src={tripPhoto(trip.id)} alt="" loading="eager" decoding="async" style={{ objectPosition: "50% 100%" }} />
         <div className="container trip__bandinner">
           <nav className="trip__crumbs"><Link to="/trips">{p.back}</Link></nav>
           <h1 className="trip__title">{trip.name}</h1>

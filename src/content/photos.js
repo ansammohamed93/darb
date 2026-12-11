@@ -2,12 +2,13 @@ const BASE = import.meta.env.BASE_URL;
 export const photo = (path) => `${BASE}${path}`;
 
 // الهيرو: البرواز بيفتح على تلات وجهات مع السكرول.
-export const HERO_SHOTS = ["img/pyramids-camels.jpg", "img/desert-road.jpg", "img/diver.jpg"].map(photo);
+export const HERO_SHOTS = ["img/desert-hero.jpg", "img/pyramids-camels.jpg", "img/diver.jpg"].map(photo);
 
 export const SCENES = {
   pyramids: photo("img/pyramids-camels.jpg"),
   sphinx: photo("img/sphinx.jpg"),
   desert: photo("img/desert-road.jpg"),
+  desertHero: photo("img/desert-hero.jpg"),
   diving: photo("img/diver.jpg"),
   beach: photo("img/beach-palm.jpg"),
   sunset: photo("img/pyramids-camels.jpg"),

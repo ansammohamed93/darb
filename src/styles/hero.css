@@ -27,6 +27,8 @@
   transform: scale(calc(1.12 - var(--p, 0) * .12));
   transform-origin: 50% 46%;
 }
+.hero__shot--0 img { object-position: 50% 50%; }
+.hero__shot--1 img { object-position: 50% 56%; }
 .hero__shot--0 { opacity: calc(1 - clamp(0, calc((var(--p, 0) - .34) * 7), 1)); z-index: 3; }
 .hero__shot--1 { opacity: calc(clamp(0, calc((var(--p, 0) - .34) * 7), 1) - clamp(0, calc((var(--p, 0) - .66) * 7), 1)); z-index: 2; }
 .hero__shot--2 { opacity: clamp(0, calc((var(--p, 0) - .66) * 7), 1); z-index: 1; }
@@ -37,35 +39,6 @@
   z-index: 4;
   background: linear-gradient(to top, rgba(3, 18, 22, .92) 0%, rgba(3, 18, 22, .72) 26%, rgba(3, 18, 22, .18) 58%, rgba(3, 18, 22, .32) 100%);
 }
-
-.hero__marks {
-  position: absolute;
-  z-index: 6;
-  inset-block-start: calc(var(--header-h) + 16px);
-  inset-inline-end: 24px;
-  display: flex;
-  gap: 10px;
-}
-.hero__mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgba(3, 18, 22, .6);
-  backdrop-filter: blur(9px);
-  color: #fff;
-  font-size: .66rem;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  opacity: .5;
-  transition: opacity .3s linear;
-}
-.hero__mark i { width: 5px; height: 5px; border-radius: 50%; background: var(--sea); }
-.hero__mark--0 { opacity: calc(1 - clamp(0, calc((var(--p, 0) - .3) * 7), 1) * .5); }
-.hero__mark--1 { opacity: calc(.5 + clamp(0, calc((var(--p, 0) - .32) * 7), 1) * .5 - clamp(0, calc((var(--p, 0) - .64) * 7), 1) * .5); }
-.hero__mark--2 { opacity: calc(.5 + clamp(0, calc((var(--p, 0) - .66) * 7), 1) * .5); }
 
 .hero__copy {
   position: absolute;
@@ -115,8 +88,6 @@
 @media (max-width: 900px) {
   .hero { height: 210vh; }
   .hero__frame { padding: calc(8vh + (1 - var(--p, 0)) * 10vh) calc(6vw + (1 - var(--p, 0)) * 8vw); }
-  .hero__marks { inset-block-start: auto; inset-block-end: 12px; inset-inline: 0; justify-content: center; }
-  .hero__marks .hero__mark span { display: none; }
   .hero__copy { inset-inline: 22px; inset-block-end: 30px; }
   .hero__title { font-size: clamp(2.3rem, 13vw, 3.6rem); }
   .hero__cue { display: none; }

@@ -3,7 +3,7 @@
 .route__title { font-size: clamp(2rem, 4.4vw, 3.4rem); }
 .route__text { color: var(--muted); }
 
-.route__track { position: relative; max-width: 900px; margin-inline: auto; padding-inline: var(--gutter); min-height: 1250px; }
+.route__track { position: relative; max-width: 900px; margin-inline: auto; padding-inline: var(--gutter); min-height: 940px; }
 .route__line {
   position: absolute;
   top: 2%;
@@ -18,23 +18,20 @@
 .route__stops { position: static; }
 .route__stop {
   position: absolute;
-  display: grid;
-  grid-template-columns: 86px 1fr;
-  gap: 2px 14px;
-  align-items: center;
-  width: 38%;
-  padding: 13px 16px;
+  width: 42%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--bg);
-  opacity: calc(.15 + clamp(0, (var(--v, 0) - (var(--i) * .19)) * 4, 1) * .85);
-  transform: translateY(calc((1 - clamp(0, (var(--v, 0) - (var(--i) * .19)) * 4, 1)) * 16px));
+  opacity: calc(.2 + clamp(0, (var(--v, 0) - (var(--i) * .13)) * 5, 1) * .8);
+  transform: translateY(calc((1 - clamp(0, (var(--v, 0) - (var(--i) * .13)) * 5, 1)) * 14px));
   transition: opacity .3s linear, transform .3s linear;
 }
-.route__stop--1 { top: 2%; inset-inline-start: 0; }
-.route__stop--2 { top: 27%; inset-inline-end: 0; }
-.route__stop--3 { top: 54%; inset-inline-start: 0; }
-.route__stop--4 { top: 79%; inset-inline-end: 0; }
+.route__stop--1 { top: 0; inset-inline-start: 0; }
+.route__stop--2 { top: 24%; inset-inline-end: 0; }
+.route__stop--3 { top: 48%; inset-inline-start: 0; }
+.route__stop--4 { top: 72%; inset-inline-end: 0; }
 .route__pin {
   position: absolute;
   z-index: 2;
@@ -45,51 +42,64 @@
   border-radius: 50%;
   background: var(--sea);
   box-shadow: 0 0 0 7px color-mix(in srgb, var(--sea) 15%, transparent);
-  opacity: calc(.2 + clamp(0, (var(--v, 0) - (var(--i) * .19)) * 4, 1) * .8);
+  opacity: calc(.25 + clamp(0, (var(--v, 0) - (var(--i) * .13)) * 5, 1) * .75);
   transition: opacity .3s linear;
 }
-.route__pin--1 { top: 6%; }
+.route__pin--1 { top: 7%; }
 .route__pin--2 { top: 31%; }
-.route__pin--3 { top: 58%; }
-.route__pin--4 { top: 83%; }
-.route__stop { grid-template-columns: 86px 1fr auto; align-items: center; }
-.route__thumb {
-  grid-row: span 3;
-  width: 86px;
-  height: 64px;
+.route__pin--3 { top: 55%; }
+.route__pin--4 { top: 79%; }
+.route__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 3px;
-  filter: saturate(.9);
+  object-position: 50% 68%;
+  filter: saturate(.95);
 }
-.route__name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; }
-.route__name { grid-column: 2; grid-row: 1; }
-.route__meta { grid-column: 2; grid-row: 2; font-size: .8rem; color: var(--muted); }
-.route__km { grid-column: 3; grid-row: 1 / span 2; font-size: .7rem; letter-spacing: .08em; color: var(--sea); }
+.route__stop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(2, 12, 16, .92) 0%, rgba(2, 12, 16, .55) 42%, rgba(2, 12, 16, 0) 78%);
+}
+.route__body {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+}
+.route__name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; }
+.route__meta { font-size: .8rem; color: rgba(255, 255, 255, .78); }
+.route__km { font-size: .7rem; letter-spacing: .08em; color: var(--sea); }
 
 @media (max-width: 700px) {
   .route__track { min-height: 0; }
-  .route__line { top: 4px; bottom: 4px; left: auto; inset-inline-start: 20px; margin-left: 0; }
-  .route__stops { display: grid; gap: 16px; }
+  .route__line { top: 4px; bottom: 4px; left: auto; inset-inline-start: 16px; margin-left: 0; }
+  .route__stops { display: grid; gap: 14px; }
   .route__stop {
     position: relative;
-    grid-template-columns: 64px 1fr auto;
     width: auto;
+    aspect-ratio: 4 / 3;
     inset-inline: auto;
     top: auto;
-    margin-inline-start: 48px;
-    padding: 14px 16px;
+    margin-inline-start: 40px;
   }
   .route__stop::before {
     content: "";
     position: absolute;
-    inset-inline-start: -33px;
-    top: 18px;
+    z-index: 3;
+    inset-inline-start: -30px;
+    top: 20px;
     width: 10px;
     height: 10px;
     border-radius: 50%;
     background: var(--sea);
     box-shadow: 0 0 0 5px color-mix(in srgb, var(--sea) 15%, transparent);
   }
-  .route__thumb { width: 64px; height: 48px; }
   .route__pin { display: none; }
 }

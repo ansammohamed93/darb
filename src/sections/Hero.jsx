@@ -23,14 +23,6 @@ export default function Hero() {
 
           <div className="hero__veil" />
 
-          <ol className="hero__marks" aria-hidden="true">
-          {h.shots.map((cap, i) => (
-            <li className={`hero__mark hero__mark--${i}`} key={cap}>
-              <i />
-              <span>{cap}</span>
-            </li>
-          ))}
-          </ol>
 
           <div className="hero__copy">
             <p className="hero__kicker">{h.kicker}</p>
